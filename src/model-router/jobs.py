@@ -48,7 +48,10 @@ def path_for(task_id: str) -> Path:
     return jobs_dir() / f"{task_id}.json"
 
 
-def read(path: Path) -> dict | None:
+def read(task_id: str | Path) -> dict | None:
+    if isinstance(task_id, Path):
+        task_id = task_id.name[:-5] if task_id.suffix == ".json" else ""
+    path = path_for(task_id)
     for _ in range(5):
         try:
             return json.loads(path.read_text(encoding="utf-8"))
@@ -60,7 +63,19 @@ def read(path: Path) -> dict | None:
 
 
 def write(path: Path, job: dict):
-    tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
+    base = os.path.realpath(str(jobs_dir()))
+    candidate = os.path.realpath(str(path))
+    try:
+        if os.path.commonpath((base, candidate)) != base:
+            raise ValueError("job path outside jobs directory")
+    except ValueError:
+        raise ValueError("job path outside jobs directory")
+    if os.path.dirname(candidate) != base:
+        raise ValueError("job path outside jobs directory")
+    path = Path(candidate)
+    if not ID_RE.match(path.stem):
+        raise ValueError("invalid job file")
+    tmp = Path(os.path.join(base, f"{path.stem}.{os.getpid()}.{threading.get_ident()}.tmp"))
     tmp.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
     for _ in range(40):
         try:

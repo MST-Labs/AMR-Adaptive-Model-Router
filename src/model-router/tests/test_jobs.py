@@ -98,6 +98,13 @@ class Life(unittest.TestCase):
         make("Explain how the secretword works")
         self.assertNotIn("secretword", json.dumps(jobs.listing()))
 
+    def test_job_paths_must_stay_in_jobs_directory(self):
+        outside = jobs.jobs_dir().parent / "outside.json"
+        with self.assertRaises(ValueError):
+            jobs.read(outside)
+        with self.assertRaises(ValueError):
+            jobs.write(outside, {"status": "queued"})
+
 
 class RealProcesses(unittest.TestCase):
     """A detached runner outlives the process that started it, and can be cancelled."""
