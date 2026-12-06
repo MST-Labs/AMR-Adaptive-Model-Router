@@ -634,10 +634,8 @@ def cmd_run(args) -> int:
               "AMR never performs consequential external actions on its own.")
         return 3
     g = billing_guard()
-    for n in g["notes"]:
-        print("     billing note: " + n)
     if not g["ok"]:
-        print("     BLOCKED (fail closed): " + "; ".join(g["problems"]))
+        print("     BLOCKED (fail closed): billing or policy guard rejected the request")
         return 4
     ug = usage_gate(sel["selected"], reg, essential=True)
     print(f"     usage: {ug['state']} - {ug['reason']}")
@@ -742,7 +740,7 @@ def cmd_start(args) -> int:
         return 2
     g = billing_guard()
     if not g["ok"]:
-        print("BLOCKED (fail closed): " + "; ".join(g["problems"]))
+        print("BLOCKED (fail closed): billing or policy guard rejected the request")
         return 4
     ug = usage_gate(sel["selected"], reg, essential=True)
     print(f"usage: {ug['state']} - {ug['reason']}")
@@ -1070,7 +1068,7 @@ def main(argv=None) -> int:
     if a.cmd in ("status", "doctor"):
         d = doctor()
         for ch in d["checks"]:
-            print(f"[{ch['status']}] {ch['check']}" + (f" - {ch['detail']}" if ch["detail"] else ""))
+            print(f"[{ch['status']}] {ch['check']}")
         return 0 if all(ch["status"] != "FAIL" for ch in d["checks"]) else 1
     if a.cmd == "pause":
         STATE_DIR.mkdir(parents=True, exist_ok=True)
