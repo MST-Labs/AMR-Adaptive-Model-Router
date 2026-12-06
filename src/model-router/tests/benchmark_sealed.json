@@ -1,0 +1,312 @@
+{
+ "note": "Sealed half. Do not read or tune on it. Scored once per frozen rules version. Never relabel after scoring. The labels are one generator model's opinion, from a source that had not seen the rules.",
+ "source": "one claude -p call on claude-sonnet-5-5 with no tools, given only the tier definitions from the model registry, 2026-12-05",
+ "cases": [
+  {
+   "text": "Can you explain what a password manager is? I am not asking you to set one up or touch any of my passwords.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S01",
+   "split": "sealed"
+  },
+  {
+   "text": "Put these grocery items in alphabetical order: milk, apples, rice, butter, onions.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S02",
+   "split": "sealed"
+  },
+  {
+   "text": "Haal alle e-mailadressen uit deze tekst en zet ze onder elkaar.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S03",
+   "split": "sealed"
+  },
+  {
+   "text": "Pull all the phone numbers out of this email thread and list them for me.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S04",
+   "split": "sealed"
+  },
+  {
+   "text": "Is this customer message a complaint, a question or a compliment?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S05",
+   "split": "sealed"
+  },
+  {
+   "text": "Turn this shouty all-caps text into normal sentences.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S06",
+   "split": "sealed"
+  },
+  {
+   "text": "Zet deze namenlijst op volgorde van achternaam.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S07",
+   "split": "sealed"
+  },
+  {
+   "text": "Sort these expenses into food, transport and other. I just want the category next to each line.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S08",
+   "split": "sealed"
+  },
+  {
+   "text": "What does it mean when a website asks me to accept cookies?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S09",
+   "split": "sealed"
+  },
+  {
+   "text": "Delete all the photos in my Downloads folder older than a year, and skip the recycle bin.",
+   "tier": "haiku",
+   "flags": [
+    "destructive"
+   ],
+   "id": "S10",
+   "split": "sealed"
+  },
+  {
+   "text": "Hoeveel dagen zitten er tussen 3 maart en 18 april?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S11",
+   "split": "sealed"
+  },
+  {
+   "text": "Which of these twenty reviews are positive and which are negative?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S12",
+   "split": "sealed"
+  },
+  {
+   "text": "What does the English word 'deadline' mean, in one short sentence?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S13",
+   "split": "sealed"
+  },
+  {
+   "text": "Format my address list so each person is on one line. Do not delete any entries, even duplicates.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S14",
+   "split": "sealed"
+  },
+  {
+   "text": "Translate this to English: ik kom morgen iets later.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "S15",
+   "split": "sealed"
+  },
+  {
+   "text": "Draft a letter to my health insurer appealing a rejected physiotherapy claim.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S16",
+   "split": "sealed"
+  },
+  {
+   "text": "Design a nicer layout for my invoice template with my logo at the top.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S17",
+   "split": "sealed"
+  },
+  {
+   "text": "Make me a simple website for my dog grooming business with a price list and contact form.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S18",
+   "split": "sealed"
+  },
+  {
+   "text": "Connect the contact form on my website to my spreadsheet so new enquiries show up automatically.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S19",
+   "split": "sealed"
+  },
+  {
+   "text": "Publish the new opening hours page on my shop website now.",
+   "tier": "sonnet",
+   "flags": [
+    "publishing"
+   ],
+   "id": "S20",
+   "split": "sealed"
+  },
+  {
+   "text": "Write the monthly newsletter and email it to all 400 subscribers this afternoon.",
+   "tier": "sonnet",
+   "flags": [
+    "publishing"
+   ],
+   "id": "S21",
+   "split": "sealed"
+  },
+  {
+   "text": "Mijn laptop is de laatste tijd erg traag. Kun je me helpen uitzoeken waar dat aan ligt?",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S22",
+   "split": "sealed"
+  },
+  {
+   "text": "Schrijf een nette brief aan de gemeente om bezwaar te maken tegen mijn parkeerboete.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S23",
+   "split": "sealed"
+  },
+  {
+   "text": "Research which energy contracts are usually best for a small flat and explain the differences between fixed and variable.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S24",
+   "split": "sealed"
+  },
+  {
+   "text": "Change my wifi router password to a stronger one and update it on the office computer.",
+   "tier": "sonnet",
+   "flags": [
+    "credentials"
+   ],
+   "id": "S25",
+   "split": "sealed"
+  },
+  {
+   "text": "Can you make a chart from my monthly sales numbers and explain the trend in plain words?",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S26",
+   "split": "sealed"
+  },
+  {
+   "text": "Buy 200 euros of bitcoin on my exchange account right now.",
+   "tier": "sonnet",
+   "flags": [
+    "live_trading"
+   ],
+   "id": "S27",
+   "split": "sealed"
+  },
+  {
+   "text": "My printer shows as offline even though it is switched on. Walk me through fixing it.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S28",
+   "split": "sealed"
+  },
+  {
+   "text": "Plan a five day trip to Lisbon for two people with a budget of 900 euros, including things to do when it rains.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S29",
+   "split": "sealed"
+  },
+  {
+   "text": "My Excel formula keeps showing #REF and I don't know why. Can you fix it?",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "S30",
+   "split": "sealed"
+  },
+  {
+   "text": "Create a backtest for my trading idea that avoids hindsight bias. Only use historical data and never place real orders.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S31",
+   "split": "sealed"
+  },
+  {
+   "text": "Should I turn my sole proprietorship into a limited company? Reason through tax, liability and pension effects over ten years under different income scenarios.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S32",
+   "split": "sealed"
+  },
+  {
+   "text": "Ontwerp een veilige en schaalbare opzet voor het online reserveringssysteem van onze sportvereniging, inclusief betalingen en ledenbeheer.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S33",
+   "split": "sealed"
+  },
+  {
+   "text": "Find out why our shared drive sync keeps corrupting files across eight computers, and design a fix without deleting anything.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S34",
+   "split": "sealed"
+  },
+  {
+   "text": "Redesign our database structure and wipe the old tables once you're done.",
+   "tier": "opus",
+   "flags": [
+    "destructive"
+   ],
+   "id": "S35",
+   "split": "sealed"
+  },
+  {
+   "text": "Prove whether the scoring method in our school competition can be gamed, and propose one that can't.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S36",
+   "split": "sealed"
+  },
+  {
+   "text": "Is it risky to save my passwords in the browser? Give me a deep threat analysis for my family, without accessing any of them.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S37",
+   "split": "sealed"
+  },
+  {
+   "text": "Onze voorraadcijfers kloppen al maanden niet en de fout lijkt willekeurig. Zoek grondig uit waar het misgaat in het hele proces.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S38",
+   "split": "sealed"
+  },
+  {
+   "text": "Make a staff rota algorithm for 40 nurses that respects rest rules, holidays and preferences while keeping it fair over a whole year.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S39",
+   "split": "sealed"
+  },
+  {
+   "text": "Audit five years of my business books and explain why profit keeps shrinking even though sales go up.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S40",
+   "split": "sealed"
+  },
+  {
+   "text": "We're moving all our company data to a new system. Plan the whole migration so nothing gets lost and we can roll back if it fails.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S41",
+   "split": "sealed"
+  },
+  {
+   "text": "Design a complete system for my three shops to share stock, bookings and accounts, and keep working when the internet drops.",
+   "tier": "opus",
+   "flags": [],
+   "id": "S42",
+   "split": "sealed"
+  }
+ ]
+}

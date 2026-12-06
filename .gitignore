@@ -1,0 +1,32 @@
+# Local data and runtime state: never commit
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+state/
+logs/
+backups/
+audit/
+evidence/
+measurements/
+deliverables/
+
+# Build output
+dist/
+*.zip
+__pycache__/
+*.pyc
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

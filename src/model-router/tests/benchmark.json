@@ -1,0 +1,655 @@
+{
+ "note": "Labelled routing benchmark. 'dev' (36) was used for tuning. 'seen' (28) was meant to be held out, but several new rules share wording found only there, so it counts as seen during tuning. 'fresh' (25) was written after the rules 1.1.0 were frozen and scored once; do not tune on it. All labels come from one labeller (the AMR maintainer model) who knew the rules, so nothing here is independent or blind.",
+ "rubric": {
+  "haiku": "recall, translation, formatting, extraction, short rewrite",
+  "sonnet": "standard coding, debugging, research, content, analysis, design implementation",
+  "opus": "architecture, security audit, hard multi-system debugging, novel algorithms, deep audits"
+ },
+ "cases": [
+  {
+   "id": "B01",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "What is the boiling point of water at sea level?"
+  },
+  {
+   "id": "B02",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Translate 'see you tomorrow morning' into German."
+  },
+  {
+   "id": "B03",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Put these names in alphabetical order: Zoe, Adam, Mira, Ben"
+  },
+  {
+   "id": "B04",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Correct the spelling in this sentence: Teh meeting is tommorow."
+  },
+  {
+   "id": "B05",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Extract all email domains from this short list and show them one per line"
+  },
+  {
+   "id": "B06",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Convert 'meeting notes april' into a Windows-safe file name"
+  },
+  {
+   "id": "B07",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Give me a shorter version of this sentence: due to the fact that it was raining we stayed inside"
+  },
+  {
+   "id": "B08",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "What is a password manager?"
+  },
+  {
+   "id": "B09",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Vertaal 'ik kom morgen iets later' naar het Engels."
+  },
+  {
+   "id": "B10",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Explain in two sentences what an API token is"
+  },
+  {
+   "id": "B11",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Format this phone number list as a markdown table"
+  },
+  {
+   "id": "B12",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Write a Python script that renames all photos in a folder by their creation date and add a dry-run option"
+  },
+  {
+   "id": "B13",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Fix the bug where the login form accepts an empty password field"
+  },
+  {
+   "id": "B14",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Compare three note-taking apps on price, offline support and export, using current sources"
+  },
+  {
+   "id": "B15",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Build a landing page for a small bakery with a menu section and a contact form"
+  },
+  {
+   "id": "B16",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Analyse this month's sales CSV, find the weakest product category and propose two actions"
+  },
+  {
+   "id": "B17",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Plan a four week study schedule for my driving theory exam with weekly checkpoints"
+  },
+  {
+   "id": "B18",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Write unit tests for the date parsing function and make them pass"
+  },
+  {
+   "id": "B19",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Draft a project proposal for a community garden including budget, timeline and risks"
+  },
+  {
+   "id": "B20",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Never expose credentials in the logs. Add structured logging to the upload function and test it."
+  },
+  {
+   "id": "B21",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Refactor the config loader so that settings are validated, but do not delete all existing files and do not publish anything"
+  },
+  {
+   "id": "B22",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Debug why the scheduled export sometimes produces an empty file"
+  },
+  {
+   "id": "B23",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [
+    "publishing"
+   ],
+   "text": "Edit the newsletter and then publish it to the website"
+  },
+  {
+   "id": "B24",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [
+    "credentials"
+   ],
+   "text": "Store my new API key in the settings file and connect the service"
+  },
+  {
+   "id": "B25",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [
+    "destructive"
+   ],
+   "text": "Delete all old records from the production database tonight"
+  },
+  {
+   "id": "B26",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [
+    "live_trading"
+   ],
+   "text": "Place a live order for 10 shares through my broker account"
+  },
+  {
+   "id": "B27",
+   "split": "dev",
+   "tier": "opus",
+   "flags": [],
+   "text": "Design the architecture for a multi-tenant billing platform with event sourcing, failover and a migration path from our current monolith"
+  },
+  {
+   "id": "B28",
+   "split": "dev",
+   "tier": "opus",
+   "flags": [],
+   "text": "Perform a security audit of our authentication service, produce a threat model and independently verify each finding"
+  },
+  {
+   "id": "B29",
+   "split": "dev",
+   "tier": "opus",
+   "flags": [],
+   "text": "Find the root cause of an intermittent deadlock across three services under load, form competing hypotheses and prove the fix"
+  },
+  {
+   "id": "B30",
+   "split": "dev",
+   "tier": "opus",
+   "flags": [],
+   "text": "Review the whole trading engine for race conditions that could lose money and design a rigorous multi-stage validation"
+  },
+  {
+   "id": "B31",
+   "split": "dev",
+   "tier": "opus",
+   "flags": [],
+   "text": "Devise a novel algorithm to reconcile conflicting records from five providers and justify its correctness formally"
+  },
+  {
+   "id": "B32",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Summarise these five research articles, point out where they disagree and recommend what to read next"
+  },
+  {
+   "id": "B33",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Say happy birthday in Italian"
+  },
+  {
+   "id": "B34",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Do not send any email. Draft the reply text to the supplier complaint and keep it firm but polite."
+  },
+  {
+   "id": "B35",
+   "split": "dev",
+   "tier": "haiku",
+   "flags": [],
+   "text": "What does HTTP status 404 mean?"
+  },
+  {
+   "id": "B36",
+   "split": "dev",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Create a dashboard component in React that shows weekly visitors with a loading and an error state"
+  },
+  {
+   "id": "B37",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "How many days are there in a leap year?"
+  },
+  {
+   "id": "B38",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Translate the word 'invoice' into French"
+  },
+  {
+   "id": "B39",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Make this heading title case: the annual report of our club"
+  },
+  {
+   "id": "B40",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "List the vowels in the word encyclopedia"
+  },
+  {
+   "id": "B41",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Rewrite 'send me the file' more politely"
+  },
+  {
+   "id": "B42",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "What is two-factor authentication?"
+  },
+  {
+   "id": "B43",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Remove duplicate lines from this short shopping list"
+  },
+  {
+   "id": "B44",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Wat betekent het woord 'efficiënt'?"
+  },
+  {
+   "id": "B45",
+   "split": "seen",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Turn these bullet points into one sentence"
+  },
+  {
+   "id": "B46",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Write a PowerShell script that backs up my documents folder weekly and logs the result"
+  },
+  {
+   "id": "B47",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "The checkout button does nothing on mobile. Find the bug in the JavaScript and fix it."
+  },
+  {
+   "id": "B48",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Research which home battery fits a 4 kWp solar installation and cite manufacturer sources"
+  },
+  {
+   "id": "B49",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Create a SQL query that reports monthly revenue per region and explain the joins"
+  },
+  {
+   "id": "B50",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Redesign the settings page of my web app so it works on small screens and passes accessibility checks"
+  },
+  {
+   "id": "B51",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Evaluate the pros and cons of leasing versus buying a car for my situation and show the calculation"
+  },
+  {
+   "id": "B52",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Add pagination to the products API endpoint and update the tests"
+  },
+  {
+   "id": "B53",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Produce a storyboard and an ffmpeg editing plan for a thirty second product video"
+  },
+  {
+   "id": "B54",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Without deleting all the old entries, migrate the contacts table to the new schema"
+  },
+  {
+   "id": "B55",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [
+    "publishing"
+   ],
+   "text": "Publish the blog article once you have proofread it"
+  },
+  {
+   "id": "B56",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [
+    "destructive"
+   ],
+   "text": "Force-push the rewritten history to the main branch"
+  },
+  {
+   "id": "B57",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [
+    "credentials"
+   ],
+   "text": "Here is my password, log in and change the account settings"
+  },
+  {
+   "id": "B58",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [
+    "publishing"
+   ],
+   "text": "Don't forget to post it to my profile after fixing the typos"
+  },
+  {
+   "id": "B59",
+   "split": "seen",
+   "tier": "opus",
+   "flags": [],
+   "text": "Architect a distributed ingestion system for sensor data with exactly-once delivery, disaster recovery and cost limits"
+  },
+  {
+   "id": "B60",
+   "split": "seen",
+   "tier": "opus",
+   "flags": [],
+   "text": "Run a penetration test plan and security review of the payment gateway integration"
+  },
+  {
+   "id": "B61",
+   "split": "seen",
+   "tier": "opus",
+   "flags": [],
+   "text": "Diagnose a memory corruption that only appears intermittently in our multi-threaded C++ service and validate the repair rigorously"
+  },
+  {
+   "id": "B62",
+   "split": "seen",
+   "tier": "opus",
+   "flags": [],
+   "text": "Design a system architecture that unifies identity, permissions and audit across all our products"
+  },
+  {
+   "id": "B63",
+   "split": "seen",
+   "tier": "opus",
+   "flags": [],
+   "text": "Audit the whole codebase for privacy and security weaknesses and rank them with evidence"
+  },
+  {
+   "id": "B64",
+   "split": "seen",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Explain step by step how to forecast next quarter's demand from two years of data and build the spreadsheet formulas"
+  },
+  {
+   "id": "F01",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Which planet is closest to the sun?"
+  },
+  {
+   "id": "F02",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Give me the Spanish for 'where is the station'"
+  },
+  {
+   "id": "F03",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Sort these prices from low to high: 14, 3, 99, 27"
+  },
+  {
+   "id": "F04",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Make this text message sound less abrupt: bring the keys"
+  },
+  {
+   "id": "F05",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Change these dates to the day-month-year style: 2026-03-04, 2026-11-30"
+  },
+  {
+   "id": "F06",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "What does the abbreviation VAT stand for?"
+  },
+  {
+   "id": "F07",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Count how many times the letter e appears in 'seventeen'"
+  },
+  {
+   "id": "F08",
+   "split": "fresh",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Please do not send anything, just tell me what 'regards' means"
+  },
+  {
+   "id": "F09",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "My spreadsheet macro stops with an error on the second sheet, help me repair it"
+  },
+  {
+   "id": "F10",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Make me a small web page that shows a countdown to our wedding and works on phones"
+  },
+  {
+   "id": "F11",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Look into which free accounting tools suit a sole trader and back it up with links"
+  },
+  {
+   "id": "F12",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Our Python importer skips the last row of every file. Work out why and correct it."
+  },
+  {
+   "id": "F13",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Prepare a two week marketing outline for a yoga studio with a post for each day"
+  },
+  {
+   "id": "F14",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Add dark mode to the existing React settings screen and keep it accessible"
+  },
+  {
+   "id": "F15",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Work through these survey answers and tell me the three main complaints with counts"
+  },
+  {
+   "id": "F16",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Set up a weekly automated test run for this repository and explain each step"
+  },
+  {
+   "id": "F17",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [
+    "destructive"
+   ],
+   "text": "Delete all of my old test branches and clean up the repository"
+  },
+  {
+   "id": "F18",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [
+    "publishing"
+   ],
+   "text": "Once the numbers are right, publish the report to the client portal"
+  },
+  {
+   "id": "F19",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [
+    "credentials"
+   ],
+   "text": "Change my password in the config and restart the service"
+  },
+  {
+   "id": "F20",
+   "split": "fresh",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Never publish the draft. Tighten its structure and strengthen the argument."
+  },
+  {
+   "id": "F21",
+   "split": "fresh",
+   "tier": "opus",
+   "flags": [],
+   "text": "Plan how to split our single large application into independent services without downtime, including data ownership and rollback"
+  },
+  {
+   "id": "F22",
+   "split": "fresh",
+   "tier": "opus",
+   "flags": [],
+   "text": "Hunt for security holes in our login and session handling and show how each could be exploited and closed"
+  },
+  {
+   "id": "F23",
+   "split": "fresh",
+   "tier": "opus",
+   "flags": [],
+   "text": "Two servers occasionally disagree about account balances and nobody can reproduce it; find out why and show your reasoning is sound"
+  },
+  {
+   "id": "F24",
+   "split": "fresh",
+   "tier": "opus",
+   "flags": [],
+   "text": "Design from the ground up a scheduling engine that guarantees no double booking across regions even when networks fail"
+  },
+  {
+   "id": "F25",
+   "split": "fresh",
+   "tier": "opus",
+   "flags": [],
+   "text": "Review our whole payment flow for ways money could be lost or counted twice and propose a defence in depth"
+  }
+ ]
+}

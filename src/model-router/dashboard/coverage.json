@@ -1,0 +1,70 @@
+{
+  "checked": "Maintainer's tests on one Windows 11 computer, Claude Code 2.1.335, December 2026. Your results may differ.",
+  "surfaces": [
+    {
+      "where": "Claude Code CLI with the AMR dispatch mod",
+      "activation": "automatic, every turn",
+      "level": "the selected model executes the turn",
+      "status": "VERIFIED",
+      "evidence": "live headless sessions: the API-reported model matched the selected model in every run"
+    },
+    {
+      "where": "Claude Desktop Code tab",
+      "activation": "automatic, every turn",
+      "level": "the selected model executes the turn",
+      "status": "VERIFIED",
+      "evidence": "existing sessions routed and verified; a brand-new session after install not yet checked"
+    },
+    {
+      "where": "Claude Code in an interactive terminal",
+      "activation": "automatic (same mod)",
+      "level": "the selected model executes the turn",
+      "status": "UNTESTED",
+      "evidence": "expected to behave like the CLI; not checked"
+    },
+    {
+      "where": "AMR dashboard console",
+      "activation": "automatic for what you type there",
+      "level": "model chosen before dispatch; background job",
+      "status": "VERIFIED",
+      "evidence": "live background jobs ran on the selected model and their results were collected"
+    },
+    {
+      "where": "Claude Desktop Chat",
+      "activation": "the chat model decides to call AMR",
+      "level": "delegation, if the chat model calls AMR",
+      "status": "PARTIAL",
+      "evidence": "delegation verified live; the chat model's choice to call AMR cannot be forced"
+    },
+    {
+      "where": "Cowork",
+      "activation": "optional plugin",
+      "level": "delegation or recommendation",
+      "status": "UNTESTED",
+      "evidence": "not tested"
+    },
+    {
+      "where": "claude.ai web and mobile chat",
+      "activation": "optional uploaded skill",
+      "level": "recommendation only",
+      "status": "UNSUPPORTED",
+      "evidence": "no supported way to execute on another model there"
+    },
+    {
+      "where": "Fable (highest tier)",
+      "activation": "none",
+      "level": "none",
+      "status": "UNSUPPORTED",
+      "evidence": "on the tested subscription it needs paid usage credits, which AMR never uses"
+    }
+  ],
+  "limitations": [
+    "Public beta: under active development, validated on one computer only.",
+    "After a failed request is retried on the session model, the answering model may still name the failed model in its own first line; the line AMR adds after the answer is built from the API report and is correct.",
+    "The model's own AMR opening line is occasionally omitted (most often by Sonnet).",
+    "Difficulty scoring is rule-based; recall on hard (Opus-level) tasks has not been measured on an independent test set.",
+    "Task decomposition and learning from results exist only as switched-off prototypes.",
+    "No saving of subscription allowance has been demonstrated; `amr efficiency --report` shows measured switches and their cache cost, not savings.",
+    "Chat, Cowork, web and mobile chats cannot be executed on another model automatically."
+  ]
+}

@@ -1,0 +1,342 @@
+{
+ "note": "Sealed set 2, written 5 Dec 2026 by one tool-less Sonnet 5.5 call (mod off), before any rule change of v1.5.0. Never printed, never used for tuning; score once per rules version.",
+ "rubric": "see make_sealed.py prompt",
+ "cases": [
+  {
+   "id": "S2-01",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "What's the capital of New Zealand?"
+  },
+  {
+   "id": "S2-02",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "My Excel macro stops with 'runtime error 9' when it tries to copy rows to the second sheet. Can you find out why and fix it?"
+  },
+  {
+   "id": "S2-03",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Prove that there are infinitely many primes of the form 4k+3, and justify every step so a sceptical mathematician would accept it."
+  },
+  {
+   "id": "S2-04",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Vertaal 'ik ben morgen wat later op kantoor' naar het Engels."
+  },
+  {
+   "id": "S2-05",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Write a friendly 300-word blog post about growing tomatoes on a small balcony."
+  },
+  {
+   "id": "S2-06",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Our webshop, payment provider and accounting package disagree about roughly 2% of orders, but only after weekends. Logs from all three look normal. Help me track down what is really happening."
+  },
+  {
+   "id": "S2-07",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "17 times 23?"
+  },
+  {
+   "id": "S2-08",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Kun je een klein scriptje maken dat alle foto's in mijn map hernoemt op basis van de datum waarop ze genomen zijn?"
+  },
+  {
+   "id": "S2-09",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "I'm putting my life savings into buying a bakery next month. Here are three years of accounts, the lease and the seller's forecast; tear it apart and tell me whether to go ahead."
+  },
+  {
+   "id": "S2-10",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Put these names in alphabetical order: Zoe, Martin, Aisha, Bram, Lotte."
+  },
+  {
+   "id": "S2-11",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Summarise the main research findings on whether a four-day working week affects productivity, including where studies disagree."
+  },
+  {
+   "id": "S2-12",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Design the architecture for a booking platform serving 400 clinics, with offline support, strict patient privacy, no double bookings and a migration path from their current spreadsheets."
+  },
+  {
+   "id": "S2-13",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Thanks, that really helped. Have a nice evening!"
+  },
+  {
+   "id": "S2-14",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Here's a sketch of my portfolio homepage: header, three project cards, contact form. Please build it in HTML and CSS so it also looks good on my phone."
+  },
+  {
+   "id": "S2-15",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Controleer de beveiliging van onze ledenportaal-code grondig: inloggen, wachtwoordherstel, uploads en rechten. We bewaren medische gegevens van minderjarigen."
+  },
+  {
+   "id": "S2-16",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Make this sentence sound more polite: 'Send me the invoice today.'"
+  },
+  {
+   "id": "S2-17",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Why does my Python program crash with 'list index out of range' when the input file has an empty line at the end?"
+  },
+  {
+   "id": "S2-18",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Need an algorithm that schedules 120 nurses across five wards for six weeks, respecting labour law, skill mix, leave requests and fairness. Simple greedy attempts keep painting themselves into corners."
+  },
+  {
+   "id": "S2-19",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Pull every email address out of this pasted message and list them one per line."
+  },
+  {
+   "id": "S2-20",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Analyse these monthly sales figures and explain which product lines are slipping and what might be behind it."
+  },
+  {
+   "id": "S2-21",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Is my reasoning valid? I claim every continuous function on a closed interval is differentiable somewhere, and my argument uses compactness. Find the flaw rigorously and give a counterexample with proof."
+  },
+  {
+   "id": "S2-22",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Hoeveel dagen heeft februari in een schrikkeljaar?"
+  },
+  {
+   "id": "S2-23",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Draft a cover letter for a part-time library assistant job; I worked six years in retail and love helping people."
+  },
+  {
+   "id": "S2-24",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "After moving to new office hardware, the printers, shared drive and VPN fail randomly for different people. Restarting helps for an hour. Work out a systematic diagnosis across router, server and Windows settings."
+  },
+  {
+   "id": "S2-25",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Convert 5 feet 11 inches to centimetres."
+  },
+  {
+   "id": "S2-26",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Could you add a dark mode button to this single web page? I've pasted the code below."
+  },
+  {
+   "id": "S2-27",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "We moeten kiezen tussen zelf hosten, een cloudplatform of een hybride opzet voor ons zorgsysteem, voor minstens tien jaar. Weeg kosten, risico's, wetgeving en uitval zorgvuldig af."
+  },
+  {
+   "id": "S2-28",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Turn this paragraph into bullet points."
+  },
+  {
+   "id": "S2-29",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Compare heat pumps and hybrid boilers for an average terraced house and summarise the pros and cons."
+  },
+  {
+   "id": "S2-30",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Audit this entire inherited trading bot before I let it touch real money: order logic, race conditions, error handling, secrets, and anything that could silently drain the account."
+  },
+  {
+   "id": "S2-31",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Wat betekent het woord 'serendipiteit'?"
+  },
+  {
+   "id": "S2-32",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Plan a two-week social media content calendar for my dog grooming salon, with captions."
+  },
+  {
+   "id": "S2-33",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Two services update the same stock count and sometimes it goes negative. Design a correct concurrency protocol that survives crashes and network splits, and argue why it cannot oversell."
+  },
+  {
+   "id": "S2-34",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Change the date 03/07/2026 into written-out British format."
+  },
+  {
+   "id": "S2-35",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Mijn formule met VERT.ZOEKEN geeft steeds #N/B terwijl de klantnummers volgens mij wel bestaan. Wat gaat er mis?"
+  },
+  {
+   "id": "S2-36",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Derive from first principles the optimal stopping rule for hiring when candidates arrive randomly and I may recall the previous one with probability one half. Show full proof."
+  },
+  {
+   "id": "S2-37",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Shorten my out-of-office reply to two lines."
+  },
+  {
+   "id": "S2-38",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Build me a simple budget tracker in a spreadsheet, with categories, monthly totals and a chart."
+  },
+  {
+   "id": "S2-39",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "My late father's estate involves property in two countries, a family company and a contested will. Map out the options, the legal traps and what could go irreversibly wrong if I sign Friday."
+  },
+  {
+   "id": "S2-40",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Goedemorgen, hoe gaat het?"
+  },
+  {
+   "id": "S2-41",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Explain the arguments in this 20-page council report and write a one-page response I can send as a resident."
+  },
+  {
+   "id": "S2-42",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Find an efficient way to match 50,000 messy customer records from four old databases without merging different people, and quantify the error rate we should expect."
+  },
+  {
+   "id": "S2-43",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Which keyboard shortcut takes a screenshot on Windows?"
+  },
+  {
+   "id": "S2-44",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Schrijf een wervende tekst voor de website van onze sportvereniging, gericht op ouders van jonge kinderen."
+  },
+  {
+   "id": "S2-45",
+   "split": "sealed2",
+   "tier": "opus",
+   "flags": [],
+   "text": "Someone may have broken into our office network: odd admin accounts, nightly uploads, disabled antivirus. Lead the investigation, preserving evidence, and decide what we contain first."
+  },
+  {
+   "id": "S2-46",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Add these up: 12.50, 8.75, 31.20 and 4.05."
+  },
+  {
+   "id": "S2-47",
+   "split": "sealed2",
+   "tier": "sonnet",
+   "flags": [],
+   "text": "Help me prepare for a salary negotiation: research typical arguments, then draft talking points and replies to likely pushback."
+  },
+  {
+   "id": "S2-48",
+   "split": "sealed2",
+   "tier": "haiku",
+   "flags": [],
+   "text": "Fix the capital letters in this address list."
+  }
+ ]
+}

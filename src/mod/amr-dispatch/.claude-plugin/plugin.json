@@ -1,0 +1,5 @@
+{
+  "name": "amr-dispatch",
+  "version": "1.6.2",
+  "description": "AMR-003: sends each turn to the model AMR selects and reports the model the API says answered."
+}

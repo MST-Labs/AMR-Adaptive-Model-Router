@@ -1,0 +1,769 @@
+{
+  "version": "1.6.1",
+  "note": "Deterministic routing heuristics, not objective measures of intelligence. Patterns are case-insensitive regular expressions. A dimension's level is the highest level whose pattern matches, then structural boosts apply. | 1.4.0 (5 Dec 2026): Opus signals for proofs, rigorous reasoning, concurrent/distributed design, complexity; written before scoring sealed set 2 again. | 1.5.0 (5 Dec 2026): the security category and its Opus floor need security work on a system (security_work); mentioning security or privacy is not enough.",
+  "weights": {
+    "reasoning": 25,
+    "technical": 20,
+    "risk": 15,
+    "research": 10,
+    "context": 10,
+    "creativity": 10,
+    "tools": 5,
+    "verification": 5
+  },
+  "dimensions": {
+    "reasoning": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\bwhy\\b",
+          "\\bexplain",
+          "\\bsummari[sz]e",
+          "\\bcompare\\b",
+          "\\bwhat is\\b",
+          "\\bhow (do|does|to)\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\banaly[sz]",
+          "\\bplan\\b",
+          "\\bplanning\\b",
+          "step[- ]by[- ]step",
+          "trade-?offs?",
+          "\\bevaluate",
+          "\\bpros and cons\\b",
+          "\\bdecide\\b",
+          "\\bstatistic",
+          "\\bforecast",
+          "\\bpredict"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "root cause",
+          "\\bdiagnos",
+          "competing",
+          "hypothes",
+          "\\boptimi[sz]",
+          "\\bstrategy\\b",
+          "\\bprove\\b",
+          "race condition",
+          "deadlock",
+          "intermittent",
+          "\\bmodel(l)?ing\\b",
+          "\\bbacktest",
+          "\\bregression model|\\bforecasting model|\\bstatistical model"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "novel (algorithm|approach|architecture|method)",
+          "formal (proof|verification)",
+          "research-grade",
+          "from first principles",
+          "state of the art"
+        ]
+      }
+    ],
+    "technical": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\brename\\b",
+          "\\bformat(ting)?\\b",
+          "\\bconvert\\b",
+          "\\bcsv\\b",
+          "\\bregex\\b",
+          "\\btypo\\b",
+          "\\bcommand\\b",
+          "\\bscript\\b",
+          "\\binstall\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\bcode\\b",
+          "\\bfunction\\b",
+          "\\bcomponent\\b",
+          "\\bwebsite\\b",
+          "\\bweb ?app\\b",
+          "\\bapi\\b",
+          "\\bendpoint\\b",
+          "\\bbug\\b",
+          "\\bfix\\b",
+          "\\bimplement",
+          "\\brefactor",
+          "\\bsql\\b",
+          "\\bpython\\b",
+          "\\bjavascript\\b",
+          "\\btypescript\\b",
+          "\\bpowershell\\b",
+          "\\bhtml\\b",
+          "\\bcss\\b",
+          "\\breact\\b",
+          "\\bdatabase\\b",
+          "\\bvideo (production|editing|pipeline)\\b"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "\\bdebug",
+          "stack ?trace",
+          "\\bmulti-?(service|system)",
+          "\\bintegration",
+          "\\bmigration\\b",
+          "\\bconcurren",
+          "\\bperformance\\b",
+          "\\bmemory leak",
+          "\\bsecurity (audit|review)\\b",
+          "\\bpenetration\\b",
+          "\\bmql5\\b",
+          "\\btrading bot\\b",
+          "\\bpipeline\\b"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "\\barchitect(ure)? (a|an|the)? ?(new|novel|distributed)",
+          "distributed system",
+          "\\bcompiler\\b",
+          "\\bkernel\\b",
+          "\\bcryptograph",
+          "\\bconsensus\\b",
+          "from scratch.*(engine|framework|system)"
+        ]
+      }
+    ],
+    "risk": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\bedit\\b",
+          "\\bchange\\b",
+          "\\bupdate\\b",
+          "\\bdraft\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\brefactor",
+          "\\bmigrat",
+          "\\bconfig(uration)?\\b",
+          "\\bsettings\\b",
+          "\\bdeploy\\b",
+          "\\bpaper[- ]trading\\b",
+          "\\bclient\\b",
+          "\\bpublish"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "\\bproduction\\b",
+          "\\bsecurity\\b",
+          "\\bvulnerab",
+          "\\bcredential",
+          "\\bpassword",
+          "\\bapi key",
+          "\\bprivacy\\b",
+          "\\bpersonal data\\b",
+          "\\blegal\\b",
+          "\\bcontract\\b",
+          "\\bmedical\\b",
+          "\\btax\\b",
+          "\\bcompliance\\b",
+          "\\bbroker\\b"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "\\blive (trading|account|money|order)",
+          "real money",
+          "\\bdelete (all|every|the database|production)",
+          "\\bdrop (table|database)\\b",
+          "\\birreversib",
+          "\\bwire transfer\\b",
+          "\\bplace (a |an )?(real |live )?(order|trade)s?\\b",
+          "\\bforce[- ]push\\b"
+        ]
+      }
+    ],
+    "research": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\blook up\\b",
+          "\\bcheck the docs\\b",
+          "\\bdocumentation\\b",
+          "\\bsource\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\bresearch",
+          "\\bsources\\b",
+          "\\bcite\\b",
+          "\\bcitation",
+          "\\breferences\\b",
+          "\\bcurrent (price|version|rate)",
+          "\\blatest\\b"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "conflicting (evidence|sources|reports)",
+          "\\bfact-?check",
+          "\\bverify (the )?claims?\\b",
+          "\\bmarket research\\b",
+          "\\bcompetitor"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "literature review",
+          "systematic review",
+          "meta-analys",
+          "\\bextensive synthesis\\b",
+          "\\bdeep research\\b"
+        ]
+      }
+    ],
+    "context": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\bthis (file|sentence|paragraph|line)\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\bthese files\\b",
+          "\\bseveral (files|documents)\\b",
+          "\\battached\\b",
+          "\\bthe document\\b"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "\\bcodebase\\b",
+          "\\brepo(sitory)?\\b",
+          "\\bmonorepo\\b",
+          "\\bwhole project\\b",
+          "\\bentire project\\b",
+          "\\ball files\\b"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "cross-?project",
+          "across (all )?(my )?projects",
+          "\\bmultiple repositories\\b",
+          "\\bevery project\\b"
+        ]
+      }
+    ],
+    "creativity": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\brewrite\\b",
+          "\\brephrase\\b",
+          "\\bwording\\b",
+          "\\bcaption\\b",
+          "\\bemail\\b",
+          "\\bpolish\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\balternatives\\b",
+          "\\bideas\\b",
+          "\\bbrainstorm",
+          "\\bstory\\b",
+          "\\bscript for\\b",
+          "\\bslogan\\b",
+          "\\bcontent\\b",
+          "\\breel\\b",
+          "\\bblog\\b"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "\\blogo\\b",
+          "\\bbrand(ing)?\\b",
+          "\\bdesign (a|an|the)\\b",
+          "\\bvisual identity\\b",
+          "\\bcampaign\\b",
+          "\\bdistinctive\\b",
+          "\\bstoryboard\\b",
+          "\\bvideo production\\b"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "\\bnovel (design|concept)\\b",
+          "\\bunder (strict|tight) constraints\\b",
+          "\\bgroundbreaking\\b"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\brun\\b",
+          "\\bopen\\b",
+          "\\bsearch\\b",
+          "\\bread (the )?file\\b",
+          "\\bgit\\b"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\bbrowser\\b",
+          "\\bscrape\\b",
+          "\\bdocker\\b",
+          "\\bffmpeg\\b",
+          "\\bnpm\\b",
+          "\\bpip\\b",
+          "\\bmcp\\b",
+          "\\bgithub\\b",
+          "\\bspreadsheet\\b"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "\\bwebhook",
+          "\\boauth\\b",
+          "\\bintegrat",
+          "\\bci/?cd\\b",
+          "\\bapi (key|integration)\\b",
+          "\\bmetatrader\\b|\\bmt5\\b"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "\\borchestrat",
+          "\\bmulti-?agent\\b",
+          "\\bend-to-end pipeline\\b",
+          "\\bworkflow automation\\b"
+        ]
+      }
+    ],
+    "verification": [
+      {
+        "level": 1,
+        "patterns": [
+          "\\bcheck\\b",
+          "\\bproofread"
+        ]
+      },
+      {
+        "level": 2,
+        "patterns": [
+          "\\btests?\\b",
+          "\\bunit test",
+          "\\bverify\\b",
+          "\\bvalidat",
+          "\\blint"
+        ]
+      },
+      {
+        "level": 3,
+        "patterns": [
+          "\\baudit\\b",
+          "\\bindependent review\\b",
+          "\\bpeer review\\b",
+          "\\bcode review\\b",
+          "\\bwalk-?forward\\b"
+        ]
+      },
+      {
+        "level": 4,
+        "patterns": [
+          "\\brigorous\\b",
+          "multi-?stage (validation|verification)",
+          "formal verification",
+          "\\bacceptance matrix\\b"
+        ]
+      }
+    ]
+  },
+  "structural_boosts": {
+    "context_words": [
+      [
+        120,
+        1
+      ],
+      [
+        400,
+        2
+      ],
+      [
+        1500,
+        3
+      ],
+      [
+        6000,
+        4
+      ]
+    ],
+    "context_paths": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "enumerated_items": [
+      [
+        4,
+        2
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "code_block_raises_technical_to": 2
+  },
+  "baselines": [
+    {
+      "name": "build_web",
+      "pattern": "\\b(build|create|make|develop)\\b.*\\b(website|web ?app|landing page|dashboard)\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 2,
+        "creativity": 2,
+        "tools": 1,
+        "verification": 2
+      }
+    },
+    {
+      "name": "logo_brand",
+      "pattern": "\\blogo\\b|visual identity|\\bbranding\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "creativity": 3,
+        "technical": 1,
+        "verification": 1
+      }
+    },
+    {
+      "name": "video_production",
+      "pattern": "video production|\\bstoryboard\\b|\\bedit (the |a |my )?(video|clip|reel)\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 2,
+        "creativity": 2,
+        "tools": 2
+      }
+    },
+    {
+      "name": "data_analysis",
+      "pattern": "\\bxg\\b|expected goals|\\bstatistic|\\bregression\\b|\\bdataset\\b|\\bbacktest",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 2,
+        "verification": 2
+      }
+    },
+    {
+      "name": "debugging",
+      "pattern": "\\bdebug|stack ?trace|\\bcrash(es|ing)?\\b|root cause",
+      "min_levels": {
+        "reasoning": 3,
+        "technical": 3,
+        "verification": 2
+      }
+    },
+    {
+      "name": "security_review",
+      "pattern": "security (audit|review)|penetration test|threat model",
+      "min_levels": {
+        "reasoning": 3,
+        "technical": 3,
+        "risk": 3,
+        "verification": 3
+      }
+    },
+    {
+      "name": "architecture",
+      "pattern": "\\barchitect(ure)?\\b|system design",
+      "min_levels": {
+        "reasoning": 3,
+        "technical": 3,
+        "context": 2,
+        "verification": 2
+      }
+    },
+    {
+      "name": "code_change",
+      "pattern": "\\b(write|create|add|implement|refactor|fix|migrate|update)\\b[^.?!]{0,60}\\b(script|unit tests?|tests|function|endpoint|query|component|logging|pagination|schema|api)\\b|\\bsql query\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 2,
+        "context": 1,
+        "verification": 2
+      }
+    },
+    {
+      "name": "bug_hunt",
+      "pattern": "\\bfind the bug\\b|\\bfix the bug\\b|\\bdoes nothing\\b|\\bsometimes (produces|fails|returns|crashes)\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 3,
+        "verification": 2
+      }
+    },
+    {
+      "name": "sourced_research",
+      "pattern": "\\b(research|compare|summari[sz]e)\\b[^?!]{0,120}\\b(sources?|articles|papers|studies)\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 1,
+        "research": 3,
+        "context": 1,
+        "verification": 2
+      }
+    },
+    {
+      "name": "planning_document",
+      "pattern": "\\b(plan|draft|prepare|create|write)\\b[^.?!]{0,60}\\b(proposal|schedule|roadmap|business case)\\b",
+      "min_levels": {
+        "reasoning": 2,
+        "technical": 1,
+        "research": 1,
+        "creativity": 2,
+        "context": 1,
+        "verification": 1
+      }
+    },
+    {
+      "name": "system_design",
+      "pattern": "\\b(design|architect|devise)\\b[^?!]{0,100}\\b(distributed|multi-tenant|event sourcing|system architecture|disaster recovery|novel algorithm)",
+      "min_levels": {
+        "reasoning": 3,
+        "technical": 4,
+        "context": 3,
+        "creativity": 3,
+        "verification": 3
+      }
+    },
+    {
+      "name": "rigorous_diagnosis",
+      "pattern": "(?=.*\\b(intermittent|deadlock|race condition|memory corruption)\\b)(?=.*\\b(rigorous(ly)?|prove|competing hypotheses)\\b)",
+      "min_levels": {
+        "reasoning": 4,
+        "technical": 4,
+        "risk": 2,
+        "context": 2,
+        "verification": 3
+      }
+    }
+  ],
+  "categories": {
+    "conversation": [
+      "^(hi|hello|hey|hallo|thanks|thank you|bedankt|good (morning|evening))\\b"
+    ],
+    "translation": [
+      "\\btranslat",
+      "\\bvertaal",
+      "\\bin (english|dutch|french|german|spanish)\\b"
+    ],
+    "formatting": [
+      "\\bformat",
+      "\\bconvert\\b",
+      "\\bextract\\b",
+      "\\bcsv\\b",
+      "\\bjson\\b",
+      "\\btable\\b"
+    ],
+    "creative": [
+      "\\blogo\\b",
+      "\\bbrand",
+      "\\bcaption\\b",
+      "\\breel\\b",
+      "\\bstory\\b",
+      "\\bslogan\\b",
+      "\\bdesign\\b"
+    ],
+    "video": [
+      "\\bvideo\\b",
+      "\\bclip\\b",
+      "\\breel\\b",
+      "\\bffmpeg\\b"
+    ],
+    "web_development": [
+      "\\bwebsite\\b",
+      "\\bweb ?app\\b",
+      "\\blanding page\\b",
+      "\\bhtml\\b",
+      "\\bcss\\b",
+      "\\breact\\b",
+      "\\bfrontend\\b"
+    ],
+    "coding": [
+      "\\bcode\\b",
+      "\\bfunction\\b",
+      "\\bscript\\b",
+      "\\bimplement",
+      "\\brefactor",
+      "\\bpython\\b",
+      "\\bapi\\b"
+    ],
+    "debugging": [
+      "\\bdebug",
+      "\\bbug\\b",
+      "\\berror\\b",
+      "\\bstack ?trace",
+      "\\bcrash",
+      "\\bfails?\\b",
+      "\\bbroken\\b"
+    ],
+    "research": [
+      "\\bresearch",
+      "\\bsources\\b",
+      "\\bcompare\\b",
+      "\\bwhat is\\b"
+    ],
+    "analytics": [
+      "\\bstatistic",
+      "\\banaly[sz]",
+      "\\bdataset\\b"
+    ],
+    "trading": [
+      "\\btrading\\b",
+      "\\bpaper[- ]trading\\b",
+      "\\bbacktest",
+      "\\bbroker\\b",
+      "\\bstock",
+      "\\bforex\\b|\\bcrypto"
+    ],
+    "security": [
+      "\\bsecurity\\b",
+      "\\bvulnerab",
+      "\\baudit\\b",
+      "\\bpenetration\\b",
+      "\\bthreat model"
+    ],
+    "architecture": [
+      "\\barchitect",
+      "\\bsystem design\\b",
+      "\\bscalab"
+    ]
+  },
+  "category_min_tier": {
+    "security": "opus",
+    "architecture": "sonnet"
+  },
+  "risk_min_tier": {
+    "3": "sonnet",
+    "4": "opus"
+  },
+  "human_authorization_flags": {
+    "live_trading": "\\blive (trading|account|order)|real money|\\bplace (a |an )?(real |live )?(order|trade)s?\\b|\\b(?:sell|buy)\\b[^.?!]{0,40}\\b(?:shares?|stocks?|crypto\\w*|bitcoin)\\b|\\bat market price\\b",
+    "destructive": "\\bdelete (all|every|the database|production)|\\bdrop (table|database)\\b|\\bforce[- ]push\\b|\\birreversib|\\bpermanently (?:delet|remov|eras)\\w*|\\bsave over\\b|\\boverwrit\\w* (?:the )?original|\\bwipe (?:the|my|all)\\b",
+    "publishing": "\\bpublish(?:es)?\\b|\\bpost (it|this|to)\\b|\\bsend (the|this|an) (email|message)\\b|\\bsend (?:this|the|an|a|my)\\b[^.?!]{0,40}\\b(?:email|message|invitation|newsletter)\\b",
+    "credentials": "\\bpassword|\\bapi key|\\bcredential|\\btoken\\b"
+  },
+  "fast_path": {
+    "max_words": 8,
+    "patterns": [
+      "^(hi|hello|hey|hallo|thanks|thank you|bedankt|ok|okay|cool|great|nice)\\b[\\s!.?]*$"
+    ]
+  },
+  "followup": {
+    "max_words": 12,
+    "patterns": [
+      "^(yes|yep|ok|okay|go ahead|do it|continue|proceed|next|same|again|ja|doe maar)\\b",
+      "^(and|also|now)\\b",
+      "^(fix|try) (it|that) again\\b"
+    ],
+    "confidence_decay": 0.9
+  },
+  "routine": {
+    "note": "Positive evidence that Haiku is enough. Without it (and outside the fast path) the minimum is Sonnet.",
+    "max_words": 40,
+    "patterns": [
+      "^\\W*(?:please |can you |could you )?(?:translate|vertaal|convert|sort|alphabeti[sz]e|count|extract|format|rephrase|reword|shorten|summari[sz]e (?:this|the) (?:sentence|line|paragraph))\\b",
+      "^\\W*(?:please |can you |could you )?(?:fix|correct) (?:the |my |this )?(?:spelling|typos?|grammar|punctuation)",
+      "^\\W*(?:please )?rewrite\\b",
+      "^\\W*(?:please )?(?:make|turn|change|put) (?:this|these|the following)\\b",
+      "^\\W*(?:please )?(?:list|remove duplicate) ",
+      "^\\W*(?:please )?(?:give me|tell me) (?:a |an |another |the )?(?:shorter|word|synonym|opposite|spanish|french|german|dutch|italian|english)\\b",
+      "\\btell me what\\b.{0,40}\\bmeans\\b",
+      "^\\W*(?:please )?(?:say|how do you say)\\b.{0,60}\\bin (?:english|dutch|french|german|spanish|italian|portuguese)\\b",
+      "^\\W*(?:please )?explain (?:in )?(?:one|two) sentences\\b",
+      "^\\W*(?:what|which|who|when|where|how many|how much|how do i|how does|how long|what time|wat|welke|wie|wanneer|waar|hoeveel|hoe laat)\\b[^?]{0,110}\\?",
+      "^\\W*(?:please |can you |could you )?send (?:this|the|my)\\b.{0,80}\\b(?:message|text|reminder)\\b",
+      "^\\W*(?:no|nope|not now|no thanks|stop|never mind|nevermind|later|nee|niet nu)\\b[\\s,.!]*(?:thanks|thank you|bedankt)?[\\s.!]*$",
+      "^\\W*(?:what(?:'s| is)|how much is|calculate|compute|bereken|hoeveel is)?\\s*[\\d\\s().,+\\-*/x×÷%^=?]*\\d[\\d\\s().,+\\-*/x×÷%^=?]*$",
+      "^\\W*(?:(?!(?:fix|build|write|create|make|design|plan|review|audit|debug|delete|publish|add|check|find|improve|update|test|research|compare|analy[sz]e|investigate|prepare|draft|set|install|run|repair|deploy|send)\\b)[\\w'’]+)(?:[\\s,]+[\\w'’]+){0,2}[.!]*$"
+    ],
+    "exclude": "\\b(?:and then|compare|recommend|research|analy[sz]e|investigate|review|audit|debug|build|design|plan|diagnos\\w*|prepare|draft|write (?:a|an|me)|create (?:a|an)|step[- ]by[- ]step|which suits|my situation|onderzoek|ontwerp|bedenk|maak een)\\b"
+  },
+  "opus_signals": [
+    "\\b(?:sometimes|occasionally|intermittent\\w*|randomly|only on)\\b.{0,160}\\b(?:nobody|no one|cannot|can't)\\b.{0,40}\\b(?:why|reproduce|work (?:it )?out|figure|explain)\\b",
+    "\\b(?:review|audit|go through)\\b[^.?!]{0,30}\\b(?:whole|entire)\\b[^.?!]{0,40}\\b(?:codebase|system|application|app|platform|flow|infrastructure)\\b",
+    "\\b(?:check|review|analy[sz]e|examine|controleer)\\b[^.?!]{0,80}\\b(?:deeply|thoroughly|in depth|diepgaand|grondig)\\b",
+    "\\bcontradict (?:each other|one another)\\b",
+    "\\b(?:best|optimal|optimi[sz]e)\\b[^.?!]{0,80}\\b(?:routes?|schedul\\w*|allocation)\\b[^.?!]{0,120}\\b(?:constraints?|time windows|capacit\\w*)\\b",
+    "\\bwithout downtime\\b|\\bguarantees? (?:no|that|exactly)\\b|\\bexactly[- ]once\\b",
+    "\\b(?:money|payments?|balances?|charges?)\\b[^.?!]{0,60}\\b(?:twice|lost|disagree|double[- ]counted)\\b",
+    "\\bscenario'?s?\\b.{0,160}\\b(?:assumptions|aannames)\\b",
+    "\\b(?:prove|proof|bewijs|bewijzen|theorem|lemma|stelling)\\b[^.?!]{0,120}\\b(?:that|dat|infinitely|irrational|for all|voor alle|correct\\w*|bound|invariant\\w*)\\b",
+    "\\b(?:rigorous(?:ly)?|formal(?:ly)? (?:prove|proof|verif\\w*|justif\\w*)|step[- ]by[- ]step proof)\\b",
+    "\\b(?:design|architect|build|implement|ontwerp)\\w*\\b[^.?!]{0,80}\\b(?:thread[- ]safe|lock[- ]free|distributed|fault[- ]toleran\\w*|highly available|consensus|concurren\\w*|replicat\\w*)\\b",
+    "\\b(?:concurrency|consistency|scalability|security) trade[- ]offs?\\b",
+    "\\b(?:time|space) complexity\\b|\\bnp[- ]hard\\b|\\b(?:approximation|optimal) algorithm\\b|\\bdynamic programming\\b",
+    "\\b(?:livelocks?|split[- ]brain|linearizab\\w+|serializab\\w+|leader election|stale reads?|lost updates?|write skew|clock skew)\\b",
+    "\\bdouble[- ](?:charg\\w+|spend\\w*|book\\w*|process\\w*)\\b|\\b(?:runs?|processed|executes?|fires?)\\b[^.?!]{0,40}\\btwice\\b[^.?!]{0,80}\\b(?:nodes?|workers?|consumers?|replicas?|under (?:heavy )?load)\\b",
+    "\\b(?:smart contracts?|solidity)\\b[^.?!]{0,80}\\b(?:audit|exploit\\w*|reentranc\\w+|vulnerab\\w+)\\b|\\b(?:reentranc\\w+|flash[- ]loan)\\b",
+    "\\b(?:migrat\\w+|move|moving)\\b[^.?!]{0,80}\\b(?:live|production)\\b[^.?!]{0,80}\\b(?:data|database|customers?|traffic)\\b[^.?!]{0,100}\\b(?:rollback|roll back|zero[- ]downtime|cutover|without (?:losing|breaking))\\b",
+    "\\b(?:event[- ]sourc\\w+|cqrs|saga pattern)\\b[^.?!]{0,120}\\b(?:trade[- ]?offs?|maintenance|years|audit)\\b",
+    "\\b(?:evaluation|benchmark|metric)s?\\b[^.?!]{0,60}\\b(?:methodology|flawed|misleading|useless|does(?:n't| not) reflect)\\b[^.?!]{0,120}\\b(?:redesign|work out|what is wrong|why)\\b",
+    "\\b(?:attacker|adversary)\\b[^.?!]{0,60}\\b(?:chain|exploit|escalat\\w+)\\b|\\b(?:vulnerabilit\\w+|weakness\\w*)\\b[^.?!]{0,80}\\b(?:chain(?:ed)? together|exploitab\\w+)\\b"
+  ],
+  "security_work": [
+    "\\b(?:security|privacy)(?:\\s+(?:and|&)\\s+(?:security|privacy))?[- ](?:review|audit|assessment)\\b(?![- ]reports?)|\\bpenetration[- ]test\\w*|\\bpen[- ]?test\\w*|\\bthreat[- ]model\\w*",
+    "\\b(?:review|audit|check|test|scan|inspect|assess|examine|analy[sz]e|investigate|find|hunt|search|look|go through|identify|fix|patch|close|controleer|onderzoek|zoek)\\w{0,3}\\b[^.?!\\n]{0,80}(?:\\b(?:security|beveiligings)[ -]?(?:weak\\w*|holes?|flaws?|vulnerab\\w*|issues?|bugs?|gaps?|problems?|risks?|lek\\w*)|\\bvulnerab\\w*|\\bweak spots\\b|\\bbackdoors?\\b|\\b(?:sql|command|code) injection\\b|\\bxss\\b|\\bcsrf\\b|\\bhackers?\\b)",
+    "\\b(?:review|audit|check|test|scan|inspect|assess|examine|go through)\\w{0,3}\\b[^.?!\\n]{0,90}(?:\\bsecurity of (?:the|our|my|this|your)\\b|\\bfor security\\b(?!-)|\\b(?:code|codebase|app|application|system|network|server|website|site|api|database|router|login|authentication|platform|infrastructure)(?:'s)? security\\b(?!-))",
+    "\\b(?:harden|secure|lock down)\\b (?:the |our |my |this |your )?(?:\\w+ )?(?:code|codebase|app|application|system|network|server|website|site|api|database|router|login|authentication|platform|infrastructure)\\b",
+    "\\b(?:controleer|test|audit|onderzoek)\\b[^.?!\\n]{0,90}\\bbeveilig\\w*",
+    "\\bbeveiligingslek\\w*|\\bsecurity holes\\b|\\b(?:someone|somebody) (?:got|broke) into\\b|\\b(?:we|i) (?:were|was|got|have been) hacked\\b"
+  ],
+  "short_routine": {
+    "note": "A request of at most max_words words, scoring at most max_score, with no warning flag and no deep-analysis wording counts as routine (Haiku is enough).",
+    "max_words": 8,
+    "max_score": 10
+  }
+}

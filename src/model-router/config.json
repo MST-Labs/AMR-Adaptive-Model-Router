@@ -1,0 +1,57 @@
+{
+  "config_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "thresholds": {
+    "haiku": [
+      0,
+      25
+    ],
+    "sonnet": [
+      26,
+      55
+    ],
+    "opus": [
+      56,
+      80
+    ],
+    "fable": [
+      81,
+      100
+    ]
+  },
+  "confidence_threshold": 0.65,
+  "hysteresis_points": 5,
+  "max_same_model_retries": 1,
+  "max_escalations": 2,
+  "notional_budget_usd_per_launch": 5.0,
+  "indicator": true,
+  "hook": {
+    "enabled": true,
+    "duplicate_window_s": 10,
+    "followup_memory_minutes": 120
+  },
+  "retention_days": 30,
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "privacy": {
+    "store_raw_prompts": false,
+    "store_paths": false
+  },
+  "delegate_timeout_s": 600,
+  "delegate_wait_s": 45,
+  "delegate_poll_s": 50,
+  "delegate_result_ttl_h": 24,
+  "max_concurrent_jobs": 1,
+  "dispatch": {"enabled": true, "max_context_for_downswitch": 120000},
+  "evidence_floor": true,
+  "flag_floor": false,
+  "decompose": {"enabled": false},
+  "learning": {"use_verified_turns": false},
+  "usage": {
+    "ttl_s": 300,
+    "session": {"restrict_at": 80, "stop_at": 95},
+    "weekly": {"restrict_at": 85, "stop_at": 97}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "note": "UTC periods of live test traffic, left out of efficiency figures. Edit state/test-windows.json to change them.",
+  "windows": [
+    {
+      "start": "2026-12-05T00:00:00+00:00",
+      "end": "2026-12-05T01:30:00+00:00",
+      "why": "v1.4.0 live tests"
+    },
+    {
+      "start": "2026-12-05T08:19:00+00:00",
+      "end": "2026-12-05T08:20:00+00:00",
+      "why": "mod install test"
+    },
+    {
+      "start": "2026-12-05T08:39:00+00:00",
+      "end": "2026-12-05T09:06:00+00:00",
+      "why": "audit live tests"
+    }
+  ]
+}

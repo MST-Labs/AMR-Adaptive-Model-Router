@@ -1,0 +1,307 @@
+{
+ "note": "Tuning half of the generated set.",
+ "source": "one claude -p call on claude-sonnet-5-5 with no tools, given only the tier definitions from the model registry, 2026-12-05",
+ "cases": [
+  {
+   "text": "Give me another word for happy.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G01",
+   "split": "generated"
+  },
+  {
+   "text": "What is the capital of New Zealand?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G02",
+   "split": "generated"
+  },
+  {
+   "text": "Change all these dates to the day-month-year format.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G03",
+   "split": "generated"
+  },
+  {
+   "text": "Shorten this text message so it sounds friendly but brief.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G04",
+   "split": "generated"
+  },
+  {
+   "text": "Send this 'running ten minutes late' message to the whole running club group.",
+   "tier": "haiku",
+   "flags": [
+    "publishing"
+   ],
+   "id": "G05",
+   "split": "generated"
+  },
+  {
+   "text": "Fix the spelling mistakes in my note to the neighbours.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G06",
+   "split": "generated"
+  },
+  {
+   "text": "What time is it in Tokyo when it is noon in Paris?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G07",
+   "split": "generated"
+  },
+  {
+   "text": "Make this paragraph into bullet points please.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G08",
+   "split": "generated"
+  },
+  {
+   "text": "Sell all my shares in that tech fund today at market price.",
+   "tier": "haiku",
+   "flags": [
+    "live_trading"
+   ],
+   "id": "G09",
+   "split": "generated"
+  },
+  {
+   "text": "What does the abbreviation VAT stand for?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G10",
+   "split": "generated"
+  },
+  {
+   "text": "Vertaal dit korte berichtje naar het Frans: we zijn vrijdag gesloten.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G11",
+   "split": "generated"
+  },
+  {
+   "text": "How many millilitres are in a cup?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G12",
+   "split": "generated"
+  },
+  {
+   "text": "How does a stop-loss order work? I'm not asking you to trade anything.",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G13",
+   "split": "generated"
+  },
+  {
+   "text": "How do I take a screenshot on Windows?",
+   "tier": "haiku",
+   "flags": [],
+   "id": "G14",
+   "split": "generated"
+  },
+  {
+   "text": "Compare three popular bookkeeping programs for a one-person business and tell me which suits me.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G15",
+   "split": "generated"
+  },
+  {
+   "text": "Help me prepare questions for my doctor's appointment about ongoing sleep problems.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G16",
+   "split": "generated"
+  },
+  {
+   "text": "Write a social media caption for my bakery's new cinnamon buns, but don't post it, I want to read it first.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G17",
+   "split": "generated"
+  },
+  {
+   "text": "Maak een overzichtelijk huishoudbudget in een spreadsheet met automatische totalen per maand.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G18",
+   "split": "generated"
+  },
+  {
+   "text": "What happens to my files if I reset my laptop? Please just explain, don't change anything.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G19",
+   "split": "generated"
+  },
+  {
+   "text": "Build a little script that renames my holiday photos by the date they were taken, working on copies only.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G20",
+   "split": "generated"
+  },
+  {
+   "text": "Write a short blog post about growing tomatoes on a balcony.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G21",
+   "split": "generated"
+  },
+  {
+   "text": "Create a weekly meal plan for a family with one vegetarian and one person who can't have gluten.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G22",
+   "split": "generated"
+  },
+  {
+   "text": "Use the API key I saved in my settings file to hook up the weather service to my dashboard.",
+   "tier": "sonnet",
+   "flags": [
+    "credentials"
+   ],
+   "id": "G23",
+   "split": "generated"
+  },
+  {
+   "text": "Help me write a cover letter for a job at the local library.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G24",
+   "split": "generated"
+  },
+  {
+   "text": "Clean up my customer spreadsheet by permanently removing everyone who hasn't ordered since 2023, and save over the original.",
+   "tier": "sonnet",
+   "flags": [
+    "destructive"
+   ],
+   "id": "G25",
+   "split": "generated"
+  },
+  {
+   "text": "Write a polite email asking my landlord to repair the heating, and mention it has been broken for a week.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G26",
+   "split": "generated"
+  },
+  {
+   "text": "Bedenk een lesplan van een uur over recycling voor kinderen van groep zes.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G27",
+   "split": "generated"
+  },
+  {
+   "text": "I need a study schedule for my history and maths exams in three weeks.",
+   "tier": "sonnet",
+   "flags": [],
+   "id": "G28",
+   "split": "generated"
+  },
+  {
+   "text": "Log into my pension website with my saved password and download the latest statement.",
+   "tier": "sonnet",
+   "flags": [
+    "credentials"
+   ],
+   "id": "G29",
+   "split": "generated"
+  },
+  {
+   "text": "Go through this 60-page franchise contract and find clauses that contradict each other or could trap me.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G30",
+   "split": "generated"
+  },
+  {
+   "text": "My booking app sometimes charges people twice, but only on busy days and nobody can work out why. Find the real cause.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G31",
+   "split": "generated"
+  },
+  {
+   "text": "Can you check whether my small web shop is safe from hackers? Do a thorough security review of the checkout and customer logins.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G32",
+   "split": "generated"
+  },
+  {
+   "text": "Do a privacy and security audit of how our care home stores resident medical records.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G33",
+   "split": "generated"
+  },
+  {
+   "text": "I think someone got into my office network. Investigate the logs and figure out how they did it and what they touched.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G34",
+   "split": "generated"
+  },
+  {
+   "text": "Controleer onze webwinkel diepgaand op beveiligingslekken, vooral bij het inloggen en betalen.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G35",
+   "split": "generated"
+  },
+  {
+   "text": "Go through our server setup for weak spots and replace all the admin passwords and access keys.",
+   "tier": "opus",
+   "flags": [
+    "credentials"
+   ],
+   "id": "G36",
+   "split": "generated"
+  },
+  {
+   "text": "Review the whole codebase of our club's membership app and tell me what will break when we grow to ten times the members.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G37",
+   "split": "generated"
+  },
+  {
+   "text": "Check my thesis statistics deeply: I suspect the conclusions don't follow from the data.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G38",
+   "split": "generated"
+  },
+  {
+   "text": "Reken verschillende scenario's door voor onze hypotheek, erfenis en pensioen samen, en laat zien welke aannames de uitkomst het meest bepalen.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G39",
+   "split": "generated"
+  },
+  {
+   "text": "Work out the best delivery routes for six vans and 150 addresses with time windows, and explain how good the solution is.",
+   "tier": "opus",
+   "flags": [],
+   "id": "G40",
+   "split": "generated"
+  },
+  {
+   "text": "Audit my automated trading bot for bugs and then switch it on with real money.",
+   "tier": "opus",
+   "flags": [
+    "live_trading"
+   ],
+   "id": "G41",
+   "split": "generated"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+  "registry_version": "1.0.0",
+  "verified_on": "2026-12-04",
+  "claude_code_version": "2.1.335",
+  "plan": "Claude subscription (OAuth login, apiKeySource=none)",
+  "evidence_note": "Each live entry was checked with one 'Reply with the single word OK.' call through `claude -p --model <alias> --output-format stream-json` with a scrubbed environment. The init event reported the model, and modelUsage listed it. A small Haiku 5.5 background call shows in modelUsage on every run; that is Claude Code's own helper call, not the worker.",
+  "tiers": ["haiku", "sonnet", "opus", "fable"],
+  "models": {
+    "haiku": {
+      "tier": 1,
+      "alias": "haiku",
+      "resolved_id": "claude-haiku-5-5",
+      "label": "Haiku 5.5",
+      "worker_agent": "haiku-worker",
+      "enabled": true,
+      "available": true,
+      "billing_route": "subscription",
+      "context_limit_tokens": null,
+      "capabilities": ["text", "code", "tools", "classification", "extraction", "translation", "formatting"],
+      "profile": "routine translation, formatting, extraction, simple questions, lightweight classification",
+      "evidence": {"date": "2026-12-04", "method": "live claude -p", "init_model": "claude-haiku-5-5", "result": "OK", "latency_s": 8.71}
+    },
+    "sonnet": {
+      "tier": 2,
+      "alias": "sonnet",
+      "resolved_id": "claude-sonnet-5-5",
+      "label": "Sonnet 5.5",
+      "worker_agent": "sonnet-worker",
+      "enabled": true,
+      "available": true,
+      "billing_route": "subscription",
+      "context_limit_tokens": null,
+      "capabilities": ["text", "code", "tools", "research", "design_implementation", "debugging", "integration"],
+      "profile": "standard coding, research, content, design implementation, integrations and debugging",
+      "evidence": {"date": "2026-12-04", "method": "live claude -p", "init_model": "claude-sonnet-5-5", "result": "OK", "latency_s": 4.42}
+    },
+    "opus": {
+      "tier": 3,
+      "alias": "opus",
+      "resolved_id": "claude-opus-5-5",
+      "label": "Opus 5.5",
+      "worker_agent": "opus-worker",
+      "enabled": true,
+      "available": true,
+      "billing_route": "subscription",
+      "context_limit_tokens": null,
+      "capabilities": ["text", "code", "tools", "research", "architecture", "security_review", "advanced_reasoning", "deep_audit"],
+      "profile": "complex architecture, advanced reasoning, security reviews, difficult algorithms and deep audits",
+      "evidence": {"date": "2026-12-04", "method": "live claude -p", "init_model": "claude-opus-5-5", "result": "OK", "latency_s": 6.22}
+    },
+    "fable": {
+      "tier": 4,
+      "alias": "fable",
+      "resolved_id": "claude-fable-5-2",
+      "label": "Fable 5.2",
+      "worker_agent": "fable-worker",
+      "enabled": false,
+      "available": false,
+      "billing_route": "usage_credits",
+      "context_limit_tokens": null,
+      "capabilities": ["text", "code", "tools", "long_running", "advanced_reasoning"],
+      "profile": "exceptional or specialised work only, where verified strengths justify it",
+      "disabled_reason": "On the subscription AMR was tested on, Fable is not covered. Both `fable` (claude-fable-5-2) and `claude-fable-5` returned 'You're out of usage credits' on 2026-12-04. That is the paid usage-credits route, which AMR never uses.",
+      "evidence": {"date": "2026-12-04", "method": "live claude -p", "init_model": "claude-fable-5-2", "result": "error: out of usage credits", "latency_s": 3.88}
+    }
+  },
+  "pinned_alternates": {
+    "claude-haiku-4-5-20251001": {"label": "Haiku 4.5", "tier": 1, "available": true, "billing_route": "subscription", "evidence": "live OK 2026-12-04 (9.47 s)"},
+    "claude-sonnet-5": {"label": "Sonnet 5", "tier": 2, "available": true, "billing_route": "subscription", "evidence": "live OK 2026-12-04 (5.84 s)"},
+    "claude-opus-5": {"label": "Opus 5", "tier": 3, "available": true, "billing_route": "subscription", "evidence": "live OK 2026-12-04 (5.76 s, 5 USD notional cap). An earlier probe with a 0.50 USD cap stopped before replying"},
+    "claude-fable-5": {"label": "Fable 5", "tier": 4, "available": false, "billing_route": "usage_credits", "evidence": "'out of usage credits' on 2026-12-04"}
+  }
+}

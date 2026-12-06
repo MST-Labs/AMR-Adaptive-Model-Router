@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMR · Adaptive Model Router</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">AMR</span>
+    <span class="brand-name">Adaptive Model Router</span>
+  </div>
+  <dl class="meta" aria-label="Versions">
+    <div><dt>Router</dt><dd id="v-router">–</dd></div>
+    <div><dt>Policy</dt><dd id="v-policy">–</dd></div>
+    <div><dt>Rules</dt><dd id="v-rules">–</dd></div>
+  </dl>
+  <div class="status">
+    <span id="status-text" class="status-text" role="status">Loading…</span>
+    <button id="btn-pause" class="btn" type="button">Pause</button>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#console">Console</a>
+  <a href="#jobs">Jobs</a>
+  <a href="#usage">Usage</a>
+  <a href="#simulator">Simulator</a>
+  <a href="#models">Models</a>
+  <a href="#history">History</a>
+  <a href="#stats">Statistics</a>
+  <a href="#coverage">Coverage</a>
+  <a href="#settings">Settings</a>
+</nav>
+
+<main id="main">
+  <section id="overview" class="overview" aria-labelledby="ov-h">
+    <h1 id="ov-h">Which model should do this?</h1>
+    <p class="lede">AMR scores each request on eight weighted dimensions. It then picks the least resource-intensive model your Pro subscription can run that meets that score. In a normal Claude Code session, AMR <strong>recommends</strong> a model and may delegate to a worker agent. The console below and the <code>amr run</code> and <code>amr start</code> launchers choose the model <strong>before</strong> a turn starts.</p>
+    <ul class="kpis" id="kpis" aria-live="polite"></ul>
+  </section>
+
+  <section id="console" aria-labelledby="con-h">
+    <div class="section-head">
+      <h2 id="con-h">Console</h2>
+      <p class="note">AMR scores your request on this PC, then starts it directly on the chosen model through your subscription. The worker has no tools: it cannot read your files, browse the web or act for you.</p>
+    </div>
+    <form id="con-form" class="console">
+      <label for="con-text">Your request, with any text the model needs</label>
+      <textarea id="con-text" rows="6" maxlength="60000" required></textarea>
+      <div class="row">
+        <label class="inline">Model
+          <select id="con-model"><option value="">AMR chooses</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="con-auto"> If a usage limit is hit, run it by itself after the reset (only while this dashboard is open)</label>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" type="submit" id="con-check">Check route</button>
+        <span id="con-msg" role="status"></span>
+      </div>
+    </form>
+    <div id="con-plan" class="plan" hidden>
+      <dl class="result-list" id="con-facts"></dl>
+      <label class="check risk" id="con-risk" hidden><input type="checkbox" id="con-auth"> <span id="con-risk-text"></span></label>
+      <div class="row">
+        <button class="btn btn-primary" type="button" id="con-run">Run</button>
+        <span class="note">This uses part of your Pro allowance.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="jobs" aria-labelledby="job-h">
+    <div class="section-head">
+      <h2 id="job-h">Jobs</h2>
+      <button class="btn" type="button" id="btn-notify">Turn on notifications</button>
+      <p class="note">Console and delegated runs. Request text is dropped when a job ends; results are deleted after 24 hours.</p>
+    </div>
+    <div class="table-wrap" id="job-wrap" hidden><table class="table cards" id="job-table">
+      <thead><tr><th scope="col">Started</th><th scope="col">Task</th><th scope="col">From</th><th scope="col">Model</th><th scope="col">Status</th><th scope="col">Detail</th><th scope="col">Actions</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="empty" id="job-empty">No jobs yet. Check a request in the console and press Run.</p>
+    <div id="job-result" class="job-result" hidden tabindex="-1">
+      <h3 class="sub" id="job-result-h">Result</h3>
+      <p class="indicator" id="job-indicator"></p>
+      <pre id="job-text"></pre>
+      <div class="row"><button class="btn" type="button" id="btn-copy">Copy result</button><button class="btn" type="button" id="btn-close">Close</button><span id="copy-msg" role="status"></span></div>
+    </div>
+  </section>
+
+  <section id="usage" aria-labelledby="use-h">
+    <div class="section-head">
+      <h2 id="use-h">Subscription usage</h2>
+      <button class="btn" type="button" id="btn-usage">Read now</button>
+      <p class="note">Read from Claude Code's own <code>/usage</code> command, which calls no model. A figure older than a few minutes is marked stale and is not trusted.</p>
+    </div>
+    <p id="use-state" role="status"></p>
+    <ul class="meters" id="meters"></ul>
+    <div id="use-gates"></div>
+  </section>
+
+  <section id="simulator" aria-labelledby="sim-h">
+    <div class="section-head">
+      <h2 id="sim-h">Simulator</h2>
+      <p class="tag tag-sim">Simulated. No model is called and nothing is logged.</p>
+    </div>
+    <div class="sim">
+      <div class="sim-inputs">
+        <fieldset class="presets">
+          <legend>Presets</legend>
+          <div id="presets" class="preset-row"></div>
+        </fieldset>
+        <form id="classify-form" class="classify">
+          <label for="classify-text">Or score your own request</label>
+          <textarea id="classify-text" rows="3" maxlength="20000" placeholder="e.g. Fix the failing login test in the payments API"></textarea>
+          <button class="btn btn-primary" type="submit">Score text</button>
+        </form>
+        <div id="sliders" class="sliders"></div>
+      </div>
+      <aside class="sim-result" aria-live="polite" aria-labelledby="res-h">
+        <h3 id="res-h" class="visually-hidden">Result</h3>
+        <div class="score-block">
+          <span class="score-num" id="score">0</span><span class="score-of">/100</span>
+        </div>
+        <div class="ruler" id="ruler" aria-hidden="true"><span class="ruler-marker" id="ruler-marker"></span></div>
+        <dl class="result-list">
+          <div><dt>Score band</dt><dd id="r-band">–</dd></div>
+          <div><dt>Recommended</dt><dd id="r-model" class="r-model">–</dd></div>
+          <div><dt>Worker agent</dt><dd id="r-worker">–</dd></div>
+          <div><dt>Confidence</dt><dd id="r-conf">–</dd></div>
+          <div><dt>Action</dt><dd id="r-action">–</dd></div>
+        </dl>
+        <p class="why" id="r-why"></p>
+        <p class="indicator" id="r-indicator"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="models" aria-labelledby="mod-h">
+    <div class="section-head"><h2 id="mod-h">Model availability</h2><p class="note" id="reg-note"></p></div>
+    <div class="model-grid" id="model-grid"></div>
+    <h3 class="sub">Escalation path</h3>
+    <ol class="path" id="esc-path"></ol>
+  </section>
+
+  <section id="history" aria-labelledby="his-h">
+    <div class="section-head">
+      <h2 id="his-h">Recent routing</h2>
+      <p class="note">Evidence: <b>recommended</b> = the hook's advice only; <b>verified_launcher</b> and <b>verified_turn</b> = the model Claude Code or the API reported as having done the work; <b>launcher_flag</b> = started with <code>--model</code>, model not read back; <b>simulated</b> = simulator. Surface shows where the request came from: Code hook, Desktop Chat or Cowork through the MCP server, or the launcher.</p>
+    </div>
+    <div class="table-wrap"><table class="table" id="hist-table">
+      <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Task</th><th scope="col">Surface</th><th scope="col">Evidence</th><th scope="col">Category</th><th scope="col" class="num">Score</th><th scope="col">Selected</th><th scope="col">Actual model</th><th scope="col">Outcome</th><th scope="col" class="num">Latency</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="empty" id="hist-empty" hidden>No routing records yet. They appear after your next Claude Code message, or after you run <code>amr run</code>.</p>
+    <h3 class="sub">Retries and escalations</h3>
+    <ul class="events" id="events"></ul>
+  </section>
+
+  <section id="stats" aria-labelledby="st-h">
+    <div class="section-head"><h2 id="st-h">Statistics</h2><p class="note">Success and failure counts come only from launcher runs whose model was verified. Token counts appear only where Claude Code reports them. Nothing here is a charge: a Claude subscription is a flat fee.</p></div>
+    <div class="stat-cols">
+      <div><h3 class="sub">Verified launcher runs</h3><div id="st-verified"></div></div>
+      <div><h3 class="sub">Hook recommendations</h3><div id="st-recommended"></div></div>
+      <div><h3 class="sub">Test status</h3><div id="st-tests"></div></div>
+    </div>
+  </section>
+
+  <section id="coverage" aria-labelledby="cov-h">
+    <div class="section-head"><h2 id="cov-h">Coverage and limits</h2><p class="note" id="cov-note"></p></div>
+    <div class="table-wrap"><table class="table cards wrap" id="cov-table">
+      <thead><tr><th scope="col">Where</th><th scope="col">Activation</th><th scope="col">Best level</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <h3 class="sub">Known limitations</h3>
+    <ul class="limits" id="limits"></ul>
+  </section>
+
+  <section id="settings" aria-labelledby="set-h">
+    <div class="section-head"><h2 id="set-h">Settings</h2><p class="note">Thresholds and weights are policy. Change them with <code>amr policy</code> so the change is versioned and can be rolled back.</p></div>
+    <form id="settings-form" class="settings">
+      <label>Low-confidence threshold <input type="number" name="confidence_threshold" min="0.3" max="0.95" step="0.05"></label>
+      <label>Hysteresis margin (points) <input type="number" name="hysteresis_points" min="0" max="15" step="1"></label>
+      <label>Keep detailed logs (days) <input type="number" name="retention_days" min="1" max="365" step="1"></label>
+      <label class="check"><input type="checkbox" name="indicator"> Ask Claude to start replies with the AMR indicator line</label>
+      <label class="check"><input type="checkbox" name="hook_enabled"> Automatic routing hook enabled</label>
+      <div class="row"><button class="btn btn-primary" type="submit">Save settings</button><span id="settings-msg" role="status"></span></div>
+    </form>
+    <div class="danger">
+      <h3 class="sub">Data</h3>
+      <div class="row">
+        <a class="btn" href="/api/export?format=csv">Export CSV</a>
+        <a class="btn" href="/api/export?format=json">Export JSON</a>
+        <button class="btn" type="button" id="btn-purge">Delete records older than retention</button>
+      </div>
+      <form id="reset-form" class="row">
+        <label for="reset-confirm">Type DELETE to erase all routing records</label>
+        <input id="reset-confirm" autocomplete="off" pattern="DELETE">
+        <button class="btn btn-danger" type="submit">Erase all</button>
+        <span id="reset-msg" role="status"></span>
+      </form>
+    </div>
+    <h3 class="sub">Health checks</h3>
+    <ul class="checks" id="checks"></ul>
+  </section>
+</main>
+<footer class="foot">Local only · served from 127.0.0.1 · no data leaves this computer</footer>
+<script src="/app.js"></script>
+</body>
+</html>
